@@ -26,71 +26,71 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo, onUpdate, onDelete, onToggleC
   };
 
   return (
-    <li className={`group mb-4 list-none transition-all duration-300 transform hover:-translate-y-1 ${
+    <li className={`group list-none transition-all duration-300 ${
       todo.completed ? 'opacity-80' : 'opacity-100'
     }`}>
-      <div className={`p-5 rounded-2xl border transition-all duration-300 ${
+      <div className={`p-4 rounded-xl border transition-all duration-300 ${
         todo.completed
-          ? 'bg-gray-50/80 border-gray-200'
-          : 'bg-white shadow-lg hover:shadow-xl border-indigo-50'
+          ? 'bg-gray-50 border-gray-200'
+          : 'bg-white shadow-sm hover:shadow-md border-gray-100'
       }`}>
         <div className="flex items-start justify-between">
           <div className="flex items-start flex-1">
             {/* Custom Checkbox */}
-            <div className="pt-1">
+            <div className="pt-0.5">
               <button
                 onClick={() => onToggleComplete(todo.id)}
-                className={`h-6 w-6 rounded-full border-2 flex items-center justify-center transition-all duration-200 ${
+                className={`h-5 w-5 rounded-md border flex items-center justify-center transition-all duration-200 ${
                   todo.completed
                     ? 'bg-green-500 border-green-500 text-white'
-                    : 'bg-white border-gray-300 hover:border-indigo-500'
+                    : 'bg-white border-gray-300 hover:border-blue-500'
                 }`}
               >
-                {todo.completed && <Check className="h-4 w-4 stroke-[3px]" />}
+                {todo.completed && <Check className="h-3.5 w-3.5 stroke-[4px]" />}
               </button>
             </div>
 
-            <div className="ml-4 flex-1">
+            <div className="ml-3.5 flex-1">
               {isEditing ? (
-                <div className="space-y-3 animate-in fade-in slide-in-from-top-2 duration-200">
+                <div className="space-y-2.5 animate-in fade-in slide-in-from-top-2 duration-200">
                   <input
                     type="text"
                     value={editTitle}
                     onChange={(e) => setEditTitle(e.target.value)}
-                    className="block w-full px-3 py-2 bg-white border border-indigo-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                    className="block w-full px-2.5 py-1.5 bg-white border border-blue-200 rounded-md text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
                     placeholder="Task title"
                   />
                   <textarea
                     value={editDescription}
                     onChange={(e) => setEditDescription(e.target.value)}
-                    className="block w-full px-3 py-2 bg-white border border-indigo-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none"
+                    className="block w-full px-2.5 py-1.5 bg-white border border-blue-200 rounded-md text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none resize-none"
                     rows={2}
                     placeholder="Task description"
                   />
-                  <div className="flex space-x-2">
+                  <div className="flex space-x-1.5">
                     <button
                       onClick={handleSave}
-                      className="flex items-center px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-lg hover:bg-indigo-700 transition-colors"
+                      className="flex items-center px-2.5 py-1 bg-blue-600 text-white text-xs font-medium rounded-md hover:bg-blue-700 transition-colors"
                     >
-                      <Check className="h-3 w-3 mr-1" /> Save
+                      <Check className="h-2.5 w-2.5 mr-1" /> Save
                     </button>
                     <button
                       onClick={handleCancel}
-                      className="flex items-center px-3 py-1.5 bg-gray-100 text-gray-600 text-xs font-bold rounded-lg hover:bg-gray-200 transition-colors"
+                      className="flex items-center px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-md hover:bg-gray-200 transition-colors"
                     >
-                      <X className="h-3 w-3 mr-1" /> Cancel
+                      <X className="h-2.5 w-2.5 mr-1" /> Cancel
                     </button>
                   </div>
                 </div>
               ) : (
                 <div>
-                  <h3 className={`text-base font-bold transition-all duration-300 ${
+                  <h3 className={`text-sm font-medium transition-all duration-300 ${
                     todo.completed ? 'text-gray-400 line-through' : 'text-gray-800'
                   }`}>
                     {todo.title}
                   </h3>
                   {todo.description && (
-                    <p className={`mt-1 text-sm leading-relaxed ${
+                    <p className={`mt-1 text-xs leading-relaxed ${
                       todo.completed ? 'text-gray-400' : 'text-gray-600'
                     }`}>
                       {todo.description}
@@ -103,34 +103,34 @@ const TodoItem: React.FC<TodoItemProps> = ({ todo, onUpdate, onDelete, onToggleC
 
           {/* Action Buttons */}
           {!isEditing && (
-            <div className="flex items-center ml-4 space-x-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <div className="flex items-center ml-3 space-x-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
               <button
                 onClick={() => setIsEditing(true)}
-                className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all"
+                className="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-md transition-all"
                 title="Edit Task"
               >
-                <Edit3 className="h-4 w-4" />
+                <Edit3 className="h-3.5 w-3.5" />
               </button>
               <button
                 onClick={() => onDelete(todo.id)}
-                className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-all"
                 title="Delete Task"
               >
-                <Trash2 className="h-4 w-4" />
+                <Trash2 className="h-3.5 w-3.5" />
               </button>
             </div>
           )}
         </div>
 
         {/* Footer info: Dates */}
-        <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-gray-400">
+        <div className="mt-3 pt-2.5 border-t border-gray-100 flex items-center justify-between text-[8px] font-medium uppercase tracking-wide text-gray-400">
           <div className="flex items-center">
-            <Calendar className="h-3 w-3 mr-1" />
+            <Calendar className="h-2.5 w-2.5 mr-1" />
             Created: {new Date(todo.created_at).toLocaleDateString()}
           </div>
           <div className="flex items-center">
-            <Clock className="h-3 w-3 mr-1" />
-            Last Updated: {new Date(todo.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+            <Clock className="h-2.5 w-2.5 mr-1" />
+            Updated: {new Date(todo.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </div>
         </div>
       </div>

@@ -12,29 +12,29 @@ const TodoForm: React.FC<TodoFormProps> = ({ onAddTodo }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!title.trim()) {
-      return; 
+      return;
     }
-    
+
     onAddTodo(title, description);
-    
+
     setTitle('');
     setDescription('');
   };
 
   return (
     <div className={`transition-all duration-300 transform ${isFocused ? 'scale-[1.01]' : 'scale-100'}`}>
-      <form 
-        onSubmit={handleSubmit} 
+      <form
+        onSubmit={handleSubmit}
         onFocus={() => setIsFocused(true)}
         onBlur={() => setIsFocused(false)}
-        className="bg-white/90 backdrop-blur-md shadow-xl rounded-2xl p-6 border border-indigo-50/50"
+        className="bg-white/95 backdrop-blur-sm shadow-md rounded-xl p-5 border border-gray-100"
       >
-        <div className="space-y-5">
+        <div className="space-y-4">
           {/* Title Input */}
           <div>
-            <label htmlFor="title" className="flex items-center text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2 ml-1">
+            <label htmlFor="title" className="flex items-center text-xs font-medium text-blue-600 uppercase tracking-wide mb-1.5 ml-1">
               <Type className="h-3 w-3 mr-1" />
               Task Title
             </label>
@@ -45,15 +45,15 @@ const TodoForm: React.FC<TodoFormProps> = ({ onAddTodo }) => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
-                className="block w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all duration-200"
-                placeholder="What's on your mind today?"
+                className="block w-full px-4 py-2.5 bg-gray-50/70 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-200"
+                placeholder="Enter task title..."
               />
             </div>
           </div>
 
           {/* Description Input */}
           <div>
-            <label htmlFor="description" className="flex items-center text-xs font-bold text-indigo-600 uppercase tracking-widest mb-2 ml-1">
+            <label htmlFor="description" className="flex items-center text-xs font-medium text-blue-600 uppercase tracking-wide mb-1.5 ml-1">
               <AlignLeft className="h-3 w-3 mr-1" />
               Notes (Optional)
             </label>
@@ -62,19 +62,19 @@ const TodoForm: React.FC<TodoFormProps> = ({ onAddTodo }) => {
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="block w-full px-4 py-3 bg-gray-50/50 border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all duration-200 resize-none"
-              placeholder="Add some details..."
+              className="block w-full px-4 py-2.5 bg-gray-50/70 border border-gray-200 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all duration-200 resize-none"
+              placeholder="Add task details..."
             />
           </div>
 
           {/* Submit Button */}
-          <div className="flex justify-end pt-2">
+          <div className="flex justify-end pt-1.5">
             <button
               type="submit"
-              className="group inline-flex items-center px-6 py-3 border border-transparent text-sm font-bold rounded-xl shadow-lg text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200 transform hover:-translate-y-1 active:scale-95"
+              className="group inline-flex items-center px-5 py-2.5 border border-transparent text-sm font-medium rounded-lg shadow-sm text-white bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-[0.98]"
             >
-              <PlusCircle className="h-5 w-5 mr-2 group-hover:rotate-90 transition-transform duration-300" />
-              Create Task
+              <PlusCircle className="h-4 w-4 mr-2 group-hover:rotate-90 transition-transform duration-300" />
+              Add Task
             </button>
           </div>
         </div>
